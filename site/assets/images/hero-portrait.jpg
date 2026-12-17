@@ -1,0 +1,8 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
+  <rect width="600" height="800" fill="#F3EFEA"/>
+  <rect x="140" y="80" width="320" height="400" rx="160" ry="160" fill="#E2D9D0"/>
+  <circle cx="300" cy="240" r="60" fill="#BFA997"/>
+  <ellipse cx="300" cy="380" rx="90" ry="60" fill="#BFA997"/>
+  <text x="300" y="560" font-family="serif" font-size="22" fill="#66615E" text-anchor="middle">Your Photo Here</text>
+  <text x="300" y="590" font-family="serif" font-size="14" fill="#BFA997" text-anchor="middle">Replace: assets/images/hero-portrait.jpg</text>
+</svg>
