@@ -1140,11 +1140,11 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 1.15rem;
+      gap: clamp(0.6rem, 1.4vh, 1rem);
       width: 100%;
-      max-width: 920px;
+      max-width: 1020px;
       text-align: center;
-      padding-block: 0.75rem;
+      padding-block: 0.4rem;
     }
 
     .envelope-kicker {
@@ -1182,7 +1182,7 @@
 
     .envelope-scene {
       position: relative;
-      width: min(94vw, 860px, 102vh);
+      width: min(96vw, 960px, 112vh);
       aspect-ratio: 1024 / 682;
       cursor: pointer;
       transition: transform 0.45s var(--ease);
@@ -1331,7 +1331,7 @@
       z-index: 5;
       pointer-events: none;
       transform-origin: 50% 28.57%;
-      transform: translateY(0) scale(1.18);
+      transform: translateY(0) scale(1.42);
       opacity: 1;
       transition: opacity 0.28s var(--ease), transform 0.28s var(--ease);
     }
@@ -1344,7 +1344,7 @@
 
     #sec-envelope.is-opening .envelope-seal-wrap {
       opacity: 0;
-      transform: translateY(-10px) scale(1.06);
+      transform: translateY(-10px) scale(1.26);
     }
 
     #sec-envelope.is-opening .envelope-flap-3d {
