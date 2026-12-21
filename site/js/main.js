@@ -353,9 +353,71 @@ function initAudio() {
 }
 
 /* ----------------------------------------------------------------
+   ENVELOPE OPENING (fullscreen cover -> unfold -> main site)
+   ---------------------------------------------------------------- */
+function initEnvelope() {
+  const overlay = document.getElementById('sec-envelope');
+  const openBtn = document.getElementById('btn-open-envelope');
+  if (!overlay || !openBtn) return;
+
+  const shell = overlay.querySelector('.envelope-scene') || overlay.querySelector('.envelope-card-frame') || overlay.querySelector('.envelope-shell');
+  let opened = false;
+
+  document.body.classList.add('envelope-locked');
+
+  async function openEnvelope() {
+    if (opened) return;
+    opened = true;
+    openBtn.disabled = true;
+
+    // Start background music on user gesture if an audio source is configured
+    const audio = document.getElementById('bg-audio');
+    const audioBtn = document.getElementById('audio-toggle');
+    if (audio && audio.querySelector('source') && audio.paused) {
+      audio.play().then(() => {
+        if (audioBtn) audioBtn.classList.add('playing');
+      }).catch(() => {});
+    }
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (!prefersReducedMotion) {
+      overlay.classList.add('is-opening');
+      await new Promise((resolve) => setTimeout(resolve, 1380));
+    }
+
+    overlay.classList.add('is-closing');
+    document.body.classList.remove('envelope-locked');
+
+    const animations = typeof overlay.getAnimations === 'function' ? overlay.getAnimations() : [];
+    if (animations.length > 0) {
+      await Promise.race([
+        Promise.allSettled(animations.map((anim) => anim.finished)),
+        new Promise((resolve) => setTimeout(resolve, 1000)),
+      ]);
+    }
+
+    overlay.hidden = true;
+    window.scrollTo({ top: 0, behavior: 'auto' });
+
+    const hero = document.getElementById('sec-hero');
+    if (hero) {
+      hero.setAttribute('tabindex', '-1');
+      hero.focus({ preventScroll: true });
+    }
+  }
+
+  openBtn.addEventListener('click', openEnvelope);
+  if (shell) {
+    shell.addEventListener('click', openEnvelope);
+  }
+}
+
+/* ----------------------------------------------------------------
    Boot
    ---------------------------------------------------------------- */
 document.addEventListener('DOMContentLoaded', () => {
+  initEnvelope();
   initFadeIn();
   initCountdown();
   initVenue();
