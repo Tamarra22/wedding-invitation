@@ -148,6 +148,7 @@ function handleRSVP(data) {
   const email     = (data.get('email') || '').trim();
   const statusRaw = data.get('status') || '';
   const status    = (statusRaw === 'attending' || statusRaw === 'Yes') ? 'Yes' : 'No';
+  const contact   = (data.get('contact') || '').trim();
   const guests    = data.get('guests') || '1';
   const dietary   = (data.get('dietary') || '').trim();
   const message   = (data.get('message') || '').trim();
@@ -156,6 +157,7 @@ function handleRSVP(data) {
     name,
     email,
     status,
+    contact,
     guests,
     dietary: dietary || 'None',
     message,
@@ -208,14 +210,19 @@ function handleRSVP(data) {
         hiddenForm.appendChild(inp);
       }
 
+      const formMessage = contact
+        ? (message ? `${message} | Contact: ${contact}` : `Contact: ${contact}`)
+        : message;
+
       if (ids.name)    addField(ids.name, name);
       if (ids.status)  addField(ids.status, status);
+      if (ids.contact) addField(ids.contact, contact);
       if (ids.guests)  addField(ids.guests, guests);
       if (ids.dietary) {
         addField(ids.dietary, '__other_option__');
         addField(ids.dietary + '.other_option_response', dietary || 'None');
       }
-      if (ids.message) addField(ids.message, message);
+      if (ids.message) addField(ids.message, ids.contact ? message : formMessage);
 
       document.body.appendChild(hiddenForm);
       hiddenForm.submit();
@@ -236,12 +243,13 @@ function handleRSVP(data) {
       const fd = new FormData();
       if (ids.name)    fd.append(ids.name, name);
       if (ids.status)  fd.append(ids.status, status);
+      if (ids.contact) fd.append(ids.contact, contact);
       if (ids.guests)  fd.append(ids.guests, guests);
       if (ids.dietary) {
         fd.append(ids.dietary, '__other_option__');
         fd.append(ids.dietary + '.other_option_response', dietary || 'None');
       }
-      if (ids.message) fd.append(ids.message, message);
+      if (ids.message) fd.append(ids.message, ids.contact ? message : formMessage);
 
       fetch(gf.formActionUrl, {
         method: 'POST',
