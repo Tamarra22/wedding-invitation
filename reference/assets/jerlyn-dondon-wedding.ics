@@ -1,0 +1,13 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Jerlyn and Dondon Wedding//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+DTSTART:20270123T180000
+DTEND:20270123T220000
+SUMMARY:Jerlyn & Dondon Wedding
+LOCATION:Greenhills North Pavilion, Greenhills, San Juan, Metro Manila
+DESCRIPTION:The wedding of Jerlyn Tiu Ong and Dondon Bumatay. We look forward to celebrating with you!
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

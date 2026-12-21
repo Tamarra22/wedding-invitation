@@ -342,6 +342,14 @@ function initAudio() {
   const audio = document.getElementById('bg-audio');
   if (!btn || !audio) return;
 
+  audio.loop = true;
+
+  // Fallback loop handler in case a browser or server fails native <audio loop> seek at EOF
+  audio.addEventListener('ended', () => {
+    audio.currentTime = 0;
+    audio.play().then(() => btn.classList.add('playing')).catch(() => {});
+  });
+
   btn.addEventListener('click', () => {
     if (audio.paused) {
       audio.play().then(() => btn.classList.add('playing')).catch(() => {});
