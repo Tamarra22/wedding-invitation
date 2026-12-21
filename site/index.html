@@ -233,9 +233,9 @@
 
     .hero-headline {
       font-family: var(--font-serif);
-      font-size: clamp(1.05rem, 2.5vw, 1.25rem);
+      font-size: clamp(1rem, 2.3vw, 1.2rem);
       font-weight: 500;
-      letter-spacing: 0.35em;
+      letter-spacing: 0.26em;
       text-transform: uppercase;
       color: var(--clr-purple-dark) !important;
     }
@@ -284,10 +284,10 @@
     .couple-names .bride-name,
     .couple-names .groom-name {
       font-family: var(--font-serif);
-      font-size: clamp(1.15rem, 4.1vw, 3.05rem);
+      font-size: clamp(2.2rem, 6vw, 3.8rem);
       font-weight: 400;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.14em;
       white-space: nowrap;
       color: var(--clr-purple-dark) !important;
       line-height: 1.15;
@@ -346,12 +346,13 @@
     }
 
     .date-card .month {
-      font-family: var(--font-sans);
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.28em;
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 4.5vw, 2.5rem);
+      font-weight: 600;
+      letter-spacing: 0.26em;
       text-transform: uppercase;
       color: var(--clr-purple-mid) !important;
+      line-height: 1.2;
     }
 
     .date-card .day {
@@ -1139,11 +1140,11 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 1.25rem;
+      gap: 1.15rem;
       width: 100%;
-      max-width: 680px;
+      max-width: 920px;
       text-align: center;
-      padding-block: 1rem;
+      padding-block: 0.75rem;
     }
 
     .envelope-kicker {
@@ -1181,7 +1182,7 @@
 
     .envelope-scene {
       position: relative;
-      width: min(100%, 620px);
+      width: min(94vw, 860px, 102vh);
       aspect-ratio: 1024 / 682;
       cursor: pointer;
       transition: transform 0.45s var(--ease);
@@ -1329,7 +1330,8 @@
       height: 41.06%;
       z-index: 5;
       pointer-events: none;
-      transform: translateY(0) scale(1);
+      transform-origin: 50% 28.57%;
+      transform: translateY(0) scale(1.18);
       opacity: 1;
       transition: opacity 0.28s var(--ease), transform 0.28s var(--ease);
     }
@@ -1342,7 +1344,7 @@
 
     #sec-envelope.is-opening .envelope-seal-wrap {
       opacity: 0;
-      transform: translateY(-10px) scale(0.92);
+      transform: translateY(-10px) scale(1.06);
     }
 
     #sec-envelope.is-opening .envelope-flap-3d {
@@ -1531,7 +1533,7 @@
   <section id="sec-hero" aria-label="Welcome">
     <div class="section-inner fade-in">
       <p class="hero-pre">You're Cordially Invited</p>
-      <p class="hero-headline">to the wedding of</p>
+      <p class="hero-headline">to the wedding celebration of</p>
     </div>
   </section>
   <!-- END SECTION: HERO -->
@@ -1560,9 +1562,9 @@
 
       <div class="couple-names">
         <!-- Bride and Groom Names -->
-        <p class="bride-name">Jerlyn Tiu Ong</p>
+        <p class="bride-name">Jerlyn</p>
         <span class="ampersand">&amp;</span>
-        <p class="groom-name">Dondon Bumatay</p>
+        <p class="groom-name">Dondon</p>
       </div>
 
     </div>
@@ -1590,9 +1592,8 @@
         <div class="rule" aria-hidden="true"></div>
 
         <div class="time-place">
-          <!-- Ceremony time will be added here once confirmed -->
-          Greenhills North Pavilion<br />
-          Greenhills, San Juan, Metro Manila
+          5:30 PM<br />
+          (Cocktails will be served)
         </div>
       </div>
     </div>
@@ -1793,16 +1794,6 @@
                 Regretfully Decline
               </label>
             </div>
-          </div>
-
-          <div class="form-group">
-            <label for="rsvp-guests">Number of Guests</label>
-            <select id="rsvp-guests" name="guests">
-              <option value="1">1 guest</option>
-              <option value="2">2 guests</option>
-              <option value="3">3 guests</option>
-              <option value="4">4 guests</option>
-            </select>
           </div>
 
           <div class="form-group">
