@@ -123,6 +123,10 @@ function initCountdown() {
 function initVenue() {
   const btn = document.getElementById('btn-directions');
   if (!btn) return;
+  if (btn.tagName === 'A') {
+    btn.href = CONFIG.mapUrl;
+    return;
+  }
   btn.addEventListener('click', () => window.open(CONFIG.mapUrl, '_blank', 'noopener'));
 }
 
