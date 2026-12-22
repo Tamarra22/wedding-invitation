@@ -14,13 +14,13 @@ const CONFIG = {
   weddingDate: '2027-01-23T18:00:00',
 
   // === VENUE DIRECTIONS ===
-  // Paste a Google Maps URL (directions or place link)
-  mapUrl: 'https://maps.google.com/?q=Greenhills+North+Pavilion,+San+Juan,+Metro+Manila',
+  // Google Maps Directions URL targeting McKinley Park Pavilion, North Greenhills, San Juan City
+  mapUrl: 'https://www.google.com/maps/dir/?api=1&destination=McKinley+Park+Pavilion,+North+Greenhills,+San+Juan+City',
 
   // === CALENDAR ===
   eventTitle:    'Jerlyn & Dondon Wedding',
-  eventLocation: 'Greenhills North Pavilion, Greenhills, San Juan, Metro Manila',
-  eventDetails:  'The wedding of Jerlyn Tiu Ong and Dondon Bumatay. We look forward to celebrating with you!',
+  eventLocation: 'McKinley Park Pavilion, North Greenhills, San Juan City',
+  eventDetails:  'The wedding of Jerlyn Ong and Dondon Bumatay. We look forward to celebrating with you!',
   // Date in YYYYMMDD format for calendar links
   calDate:       '20270123',
   // Time range in HHMMSS format (will update with confirmed ceremony time)
@@ -123,7 +123,7 @@ function initCountdown() {
 function initVenue() {
   const btn = document.getElementById('btn-directions');
   if (!btn) return;
-  btn.addEventListener('click', () => window.open(CONFIG.mapUrl, '_blank'));
+  btn.addEventListener('click', () => window.open(CONFIG.mapUrl, '_blank', 'noopener'));
 }
 
 /* ----------------------------------------------------------------
