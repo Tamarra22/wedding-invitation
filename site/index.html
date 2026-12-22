@@ -207,7 +207,7 @@
       -webkit-backdrop-filter: blur(12px);
     }
 
-    .invitation-card-shell > section + section {
+    .invitation-card-shell>section+section {
       border-top: 1px solid rgba(191, 191, 204, 0.42);
     }
 
@@ -649,7 +649,7 @@
       align-items: center;
     }
 
-    #sec-rsvp .section-inner > * {
+    #sec-rsvp .section-inner>* {
       min-width: 0;
     }
 
@@ -761,6 +761,42 @@
       letter-spacing: 0.15em;
       color: var(--clr-purple-mid) !important;
       font-weight: 700;
+    }
+
+    .rsvp-footer {
+      grid-column: 1 / -1;
+      margin-top: var(--space-sm);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--clr-silver-border);
+      text-align: center;
+      font-family: var(--font-serif);
+      font-size: clamp(1rem, 2vw, 1.15rem);
+      line-height: 1.75;
+      color: var(--clr-purple-main) !important;
+    }
+
+    .rsvp-footer-contact {
+      margin-top: 0.35rem;
+    }
+
+    .rsvp-footer-person {
+      margin-top: 0.35rem;
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: var(--clr-purple-dark) !important;
+    }
+
+    .rsvp-footer-person a {
+      color: inherit !important;
+      text-decoration: none;
+      border-bottom: 1px solid var(--clr-silver-border);
+      transition: border-color 0.2s;
+    }
+
+    .rsvp-footer-person a:hover {
+      border-bottom-color: var(--clr-purple-dark);
     }
 
     @media (max-width: 720px) {
@@ -1015,12 +1051,53 @@
       animation: petalDrift linear infinite;
     }
 
-    .backdrop-petal--1 { left: 9%;  top: -6%; animation-duration: 15s; animation-delay: 0s;   transform: scale(0.95); }
-    .backdrop-petal--2 { left: 19%; top: -8%; animation-duration: 19s; animation-delay: -5s;  transform: scale(0.75); }
-    .backdrop-petal--3 { left: 82%; top: -6%; animation-duration: 16s; animation-delay: -3s;  transform: scale(0.9);  }
-    .backdrop-petal--4 { left: 91%; top: -9%; animation-duration: 21s; animation-delay: -11s; transform: scale(0.8);  }
-    .backdrop-petal--5 { left: 14%; top: -7%; animation-duration: 18s; animation-delay: -9s;  transform: scale(0.7);  }
-    .backdrop-petal--6 { left: 87%; top: -5%; animation-duration: 17s; animation-delay: -7s;  transform: scale(0.85); }
+    .backdrop-petal--1 {
+      left: 9%;
+      top: -6%;
+      animation-duration: 15s;
+      animation-delay: 0s;
+      transform: scale(0.95);
+    }
+
+    .backdrop-petal--2 {
+      left: 19%;
+      top: -8%;
+      animation-duration: 19s;
+      animation-delay: -5s;
+      transform: scale(0.75);
+    }
+
+    .backdrop-petal--3 {
+      left: 82%;
+      top: -6%;
+      animation-duration: 16s;
+      animation-delay: -3s;
+      transform: scale(0.9);
+    }
+
+    .backdrop-petal--4 {
+      left: 91%;
+      top: -9%;
+      animation-duration: 21s;
+      animation-delay: -11s;
+      transform: scale(0.8);
+    }
+
+    .backdrop-petal--5 {
+      left: 14%;
+      top: -7%;
+      animation-duration: 18s;
+      animation-delay: -9s;
+      transform: scale(0.7);
+    }
+
+    .backdrop-petal--6 {
+      left: 87%;
+      top: -5%;
+      animation-duration: 17s;
+      animation-delay: -7s;
+      transform: scale(0.85);
+    }
 
     .backdrop-sparkle {
       position: absolute;
@@ -1030,64 +1107,171 @@
       animation: sparkleTwinkle 5.5s ease-in-out infinite;
     }
 
-    .backdrop-sparkle--1 { top: 18%; left: 12%; animation-delay: 0.2s; }
-    .backdrop-sparkle--2 { top: 24%; right: 14%; animation-delay: 1.8s; }
-    .backdrop-sparkle--3 { top: 58%; left: 7%;  animation-delay: 3.1s; }
-    .backdrop-sparkle--4 { top: 64%; right: 9%; animation-delay: 0.9s; }
-    .backdrop-sparkle--5 { bottom: 16%; left: 18%; animation-delay: 2.5s; }
-    .backdrop-sparkle--6 { bottom: 19%; right: 16%; animation-delay: 4.0s; }
+    .backdrop-sparkle--1 {
+      top: 18%;
+      left: 12%;
+      animation-delay: 0.2s;
+    }
+
+    .backdrop-sparkle--2 {
+      top: 24%;
+      right: 14%;
+      animation-delay: 1.8s;
+    }
+
+    .backdrop-sparkle--3 {
+      top: 58%;
+      left: 7%;
+      animation-delay: 3.1s;
+    }
+
+    .backdrop-sparkle--4 {
+      top: 64%;
+      right: 9%;
+      animation-delay: 0.9s;
+    }
+
+    .backdrop-sparkle--5 {
+      bottom: 16%;
+      left: 18%;
+      animation-delay: 2.5s;
+    }
+
+    .backdrop-sparkle--6 {
+      bottom: 19%;
+      right: 16%;
+      animation-delay: 4.0s;
+    }
 
     @keyframes mistBreath {
-      0%   { transform: scale(1) translate3d(0, 0, 0); }
-      100% { transform: scale(1.035) translate3d(0, -0.5%, 0); }
+      0% {
+        transform: scale(1) translate3d(0, 0, 0);
+      }
+
+      100% {
+        transform: scale(1.035) translate3d(0, -0.5%, 0);
+      }
     }
 
     @keyframes curtainWaveTL {
-      0%, 100% { transform: rotate(-0.8deg) skewY(0.7deg) translate3d(0, 0, 0) scale(1); }
-      50%      { transform: rotate(1.5deg) skewY(-0.9deg) translate3d(6px, 4px, 0) scale(1.018); }
+
+      0%,
+      100% {
+        transform: rotate(-0.8deg) skewY(0.7deg) translate3d(0, 0, 0) scale(1);
+      }
+
+      50% {
+        transform: rotate(1.5deg) skewY(-0.9deg) translate3d(6px, 4px, 0) scale(1.018);
+      }
     }
 
     @keyframes curtainWaveTR {
-      0%, 100% { transform: rotate(0.9deg) skewY(-0.8deg) translate3d(0, 0, 0) scale(1); }
-      50%      { transform: rotate(-1.5deg) skewY(0.9deg) translate3d(-6px, 4px, 0) scale(1.018); }
+
+      0%,
+      100% {
+        transform: rotate(0.9deg) skewY(-0.8deg) translate3d(0, 0, 0) scale(1);
+      }
+
+      50% {
+        transform: rotate(-1.5deg) skewY(0.9deg) translate3d(-6px, 4px, 0) scale(1.018);
+      }
     }
 
     @keyframes ribbonFlowBottom {
-      0%, 100% { transform: translateX(-50%) translateY(0) scaleY(1) scaleX(1); }
-      50%      { transform: translateX(-50%) translateY(4px) scaleY(1.045) scaleX(1.015); }
+
+      0%,
+      100% {
+        transform: translateX(-50%) translateY(0) scaleY(1) scaleX(1);
+      }
+
+      50% {
+        transform: translateX(-50%) translateY(4px) scaleY(1.045) scaleX(1.015);
+      }
     }
 
     @keyframes rosesFollowBL {
-      0%, 100% { transform: rotate(-1.1deg) translate3d(0, 0, 0); }
-      50%      { transform: rotate(1.4deg) translate3d(5px, -3px, 0); }
+
+      0%,
+      100% {
+        transform: rotate(-1.1deg) translate3d(0, 0, 0);
+      }
+
+      50% {
+        transform: rotate(1.4deg) translate3d(5px, -3px, 0);
+      }
     }
 
     @keyframes rosesFollowBR {
-      0%, 100% { transform: rotate(1.1deg) translate3d(0, 0, 0); }
-      50%      { transform: rotate(-1.4deg) translate3d(-5px, -3px, 0); }
+
+      0%,
+      100% {
+        transform: rotate(1.1deg) translate3d(0, 0, 0);
+      }
+
+      50% {
+        transform: rotate(-1.4deg) translate3d(-5px, -3px, 0);
+      }
     }
 
     @keyframes petalDrift {
-      0%   { opacity: 0; transform: translate3d(0, 0, 0) rotate(0deg); }
-      12%  { opacity: 0.78; }
-      50%  { transform: translate3d(-24px, 52vh, 0) rotate(135deg); }
-      88%  { opacity: 0.72; }
-      100% { opacity: 0; transform: translate3d(18px, 108vh, 0) rotate(280deg); }
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 0, 0) rotate(0deg);
+      }
+
+      12% {
+        opacity: 0.78;
+      }
+
+      50% {
+        transform: translate3d(-24px, 52vh, 0) rotate(135deg);
+      }
+
+      88% {
+        opacity: 0.72;
+      }
+
+      100% {
+        opacity: 0;
+        transform: translate3d(18px, 108vh, 0) rotate(280deg);
+      }
     }
 
     @keyframes sparkleTwinkle {
-      0%, 100% { opacity: 0.12; transform: scale(0.7) rotate(0deg); }
-      50%      { opacity: 0.85; transform: scale(1.15) rotate(22deg); }
+
+      0%,
+      100% {
+        opacity: 0.12;
+        transform: scale(0.7) rotate(0deg);
+      }
+
+      50% {
+        opacity: 0.85;
+        transform: scale(1.15) rotate(22deg);
+      }
     }
 
     @media (max-width: 640px) {
-      .backdrop-curtain-tl { width: 58vw; }
-      .backdrop-curtain-tr { width: 60vw; }
-      .backdrop-roses-bl, .backdrop-roses-br { width: 44vw; }
-      .backdrop-ribbon-bottom { width: 84vw; }
+      .backdrop-curtain-tl {
+        width: 58vw;
+      }
+
+      .backdrop-curtain-tr {
+        width: 60vw;
+      }
+
+      .backdrop-roses-bl,
+      .backdrop-roses-br {
+        width: 44vw;
+      }
+
+      .backdrop-ribbon-bottom {
+        width: 84vw;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
+
       .backdrop-mist,
       .backdrop-curtain-tl,
       .backdrop-curtain-tr,
@@ -1490,19 +1674,43 @@
     <img class="backdrop-layer backdrop-roses-bl" src="assets/images/bg-roses-bl.png" alt="" />
     <img class="backdrop-layer backdrop-roses-br" src="assets/images/bg-roses-br.png" alt="" />
 
-    <svg class="backdrop-petal backdrop-petal--1" viewBox="0 0 32 28"><path d="M4 16 C2 7, 14 2, 26 6 C30 14, 21 25, 11 23 C6 22, 5 19, 4 16 Z" fill="rgba(162, 116, 206, 0.72)"/></svg>
-    <svg class="backdrop-petal backdrop-petal--2" viewBox="0 0 32 28"><path d="M5 14 C3 6, 15 3, 27 8 C29 16, 20 24, 10 22 C6 21, 5 17, 5 14 Z" fill="rgba(182, 142, 220, 0.65)"/></svg>
-    <svg class="backdrop-petal backdrop-petal--3" viewBox="0 0 32 28"><path d="M4 16 C2 7, 14 2, 26 6 C30 14, 21 25, 11 23 C6 22, 5 19, 4 16 Z" fill="rgba(154, 104, 198, 0.72)"/></svg>
-    <svg class="backdrop-petal backdrop-petal--4" viewBox="0 0 32 28"><path d="M5 14 C3 6, 15 3, 27 8 C29 16, 20 24, 10 22 C6 21, 5 17, 5 14 Z" fill="rgba(190, 154, 226, 0.65)"/></svg>
-    <svg class="backdrop-petal backdrop-petal--5" viewBox="0 0 32 28"><path d="M4 16 C2 7, 14 2, 26 6 C30 14, 21 25, 11 23 C6 22, 5 19, 4 16 Z" fill="rgba(168, 124, 210, 0.62)"/></svg>
-    <svg class="backdrop-petal backdrop-petal--6" viewBox="0 0 32 28"><path d="M5 14 C3 6, 15 3, 27 8 C29 16, 20 24, 10 22 C6 21, 5 17, 5 14 Z" fill="rgba(176, 134, 216, 0.68)"/></svg>
+    <svg class="backdrop-petal backdrop-petal--1" viewBox="0 0 32 28">
+      <path d="M4 16 C2 7, 14 2, 26 6 C30 14, 21 25, 11 23 C6 22, 5 19, 4 16 Z" fill="rgba(162, 116, 206, 0.72)" />
+    </svg>
+    <svg class="backdrop-petal backdrop-petal--2" viewBox="0 0 32 28">
+      <path d="M5 14 C3 6, 15 3, 27 8 C29 16, 20 24, 10 22 C6 21, 5 17, 5 14 Z" fill="rgba(182, 142, 220, 0.65)" />
+    </svg>
+    <svg class="backdrop-petal backdrop-petal--3" viewBox="0 0 32 28">
+      <path d="M4 16 C2 7, 14 2, 26 6 C30 14, 21 25, 11 23 C6 22, 5 19, 4 16 Z" fill="rgba(154, 104, 198, 0.72)" />
+    </svg>
+    <svg class="backdrop-petal backdrop-petal--4" viewBox="0 0 32 28">
+      <path d="M5 14 C3 6, 15 3, 27 8 C29 16, 20 24, 10 22 C6 21, 5 17, 5 14 Z" fill="rgba(190, 154, 226, 0.65)" />
+    </svg>
+    <svg class="backdrop-petal backdrop-petal--5" viewBox="0 0 32 28">
+      <path d="M4 16 C2 7, 14 2, 26 6 C30 14, 21 25, 11 23 C6 22, 5 19, 4 16 Z" fill="rgba(168, 124, 210, 0.62)" />
+    </svg>
+    <svg class="backdrop-petal backdrop-petal--6" viewBox="0 0 32 28">
+      <path d="M5 14 C3 6, 15 3, 27 8 C29 16, 20 24, 10 22 C6 21, 5 17, 5 14 Z" fill="rgba(176, 134, 216, 0.68)" />
+    </svg>
 
-    <svg class="backdrop-sparkle backdrop-sparkle--1" viewBox="0 0 24 24"><path d="M12 1 L14 10 L23 12 L14 14 L12 23 L10 14 L1 12 L10 10 Z" fill="rgba(255,255,255,0.9)"/></svg>
-    <svg class="backdrop-sparkle backdrop-sparkle--2" viewBox="0 0 24 24"><path d="M12 1 L14 10 L23 12 L14 14 L12 23 L10 14 L1 12 L10 10 Z" fill="rgba(255,255,255,0.85)"/></svg>
-    <svg class="backdrop-sparkle backdrop-sparkle--3" viewBox="0 0 24 24"><path d="M12 1 L14 10 L23 12 L14 14 L12 23 L10 14 L1 12 L10 10 Z" fill="rgba(255,255,255,0.8)"/></svg>
-    <svg class="backdrop-sparkle backdrop-sparkle--4" viewBox="0 0 24 24"><path d="M12 1 L14 10 L23 12 L14 14 L12 23 L10 14 L1 12 L10 10 Z" fill="rgba(255,255,255,0.85)"/></svg>
-    <svg class="backdrop-sparkle backdrop-sparkle--5" viewBox="0 0 24 24"><path d="M12 1 L14 10 L23 12 L14 14 L12 23 L10 14 L1 12 L10 10 Z" fill="rgba(255,255,255,0.8)"/></svg>
-    <svg class="backdrop-sparkle backdrop-sparkle--6" viewBox="0 0 24 24"><path d="M12 1 L14 10 L23 12 L14 14 L12 23 L10 14 L1 12 L10 10 Z" fill="rgba(255,255,255,0.9)"/></svg>
+    <svg class="backdrop-sparkle backdrop-sparkle--1" viewBox="0 0 24 24">
+      <path d="M12 1 L14 10 L23 12 L14 14 L12 23 L10 14 L1 12 L10 10 Z" fill="rgba(255,255,255,0.9)" />
+    </svg>
+    <svg class="backdrop-sparkle backdrop-sparkle--2" viewBox="0 0 24 24">
+      <path d="M12 1 L14 10 L23 12 L14 14 L12 23 L10 14 L1 12 L10 10 Z" fill="rgba(255,255,255,0.85)" />
+    </svg>
+    <svg class="backdrop-sparkle backdrop-sparkle--3" viewBox="0 0 24 24">
+      <path d="M12 1 L14 10 L23 12 L14 14 L12 23 L10 14 L1 12 L10 10 Z" fill="rgba(255,255,255,0.8)" />
+    </svg>
+    <svg class="backdrop-sparkle backdrop-sparkle--4" viewBox="0 0 24 24">
+      <path d="M12 1 L14 10 L23 12 L14 14 L12 23 L10 14 L1 12 L10 10 Z" fill="rgba(255,255,255,0.85)" />
+    </svg>
+    <svg class="backdrop-sparkle backdrop-sparkle--5" viewBox="0 0 24 24">
+      <path d="M12 1 L14 10 L23 12 L14 14 L12 23 L10 14 L1 12 L10 10 Z" fill="rgba(255,255,255,0.8)" />
+    </svg>
+    <svg class="backdrop-sparkle backdrop-sparkle--6" viewBox="0 0 24 24">
+      <path d="M12 1 L14 10 L23 12 L14 14 L12 23 L10 14 L1 12 L10 10 Z" fill="rgba(255,255,255,0.9)" />
+    </svg>
   </div>
   <!-- END SECTION: ANIMATED BACKDROP -->
 
@@ -1526,339 +1734,348 @@
 
   <main class="invitation-card-shell">
 
-  <!-- ========================================================
+    <!-- ========================================================
        BEGIN SECTION: HERO
        "You're Cordially Invited" welcome banner.
        ======================================================== -->
-  <section id="sec-hero" aria-label="Welcome">
-    <div class="section-inner fade-in">
-      <p class="hero-pre">You're Cordially Invited</p>
-      <p class="hero-headline">to the wedding celebration of</p>
-    </div>
-  </section>
-  <!-- END SECTION: HERO -->
+    <section id="sec-hero" aria-label="Welcome">
+      <div class="section-inner fade-in">
+        <p class="hero-pre">You're Cordially Invited</p>
+        <p class="hero-headline">to the wedding celebration of</p>
+      </div>
+    </section>
+    <!-- END SECTION: HERO -->
 
 
-  <!-- ========================================================
+    <!-- ========================================================
        BEGIN SECTION: COUPLE
        Arch-shaped portrait + bride & groom names.
        PHOTO: Replace assets/images/hero-portrait.jpg with your own photo.
        The arch shape is created with CSS — no image editing needed.
        ======================================================== -->
-  <section id="sec-couple" aria-label="Couple">
-    <div class="section-inner fade-in">
+    <section id="sec-couple" aria-label="Couple">
+      <div class="section-inner fade-in">
 
-      <div class="arch-portrait-wrap">
-        <!--
+        <div class="arch-portrait-wrap">
+          <!--
           YOUR PHOTO HERE
           Replace the src below with your own couple photo.
           Recommended: portrait orientation (3:4 ratio), min 800px wide.
           File path: site/assets/images/hero-portrait.jpg
         -->
-        <img class="arch-portrait-img" src="assets/images/hero-portrait.jpg" alt="Jerlyn and Dondon couple portrait" />
-        <!-- Decorative floral overlay (the PNG downloaded from reference) -->
-        <img class="arch-floral-overlay" src="assets/images/floral-arch.png" alt="" aria-hidden="true" />
+          <img class="arch-portrait-img" src="assets/images/hero-portrait.jpg"
+            alt="Jerlyn and Dondon couple portrait" />
+          <!-- Decorative floral overlay (the PNG downloaded from reference) -->
+          <img class="arch-floral-overlay" src="assets/images/floral-arch.png" alt="" aria-hidden="true" />
+        </div>
+
+        <div class="couple-names">
+          <!-- Bride and Groom Names -->
+          <p class="bride-name">Jerlyn Ong</p>
+          <span class="ampersand">&amp;</span>
+          <p class="groom-name">Dondon Bumatay</p>
+        </div>
+
       </div>
-
-      <div class="couple-names">
-        <!-- Bride and Groom Names -->
-        <p class="bride-name">Jerlyn Ong</p>
-        <span class="ampersand">&amp;</span>
-        <p class="groom-name">Dondon Bumatay</p>
-      </div>
-
-    </div>
-  </section>
-  <!-- END SECTION: COUPLE -->
+    </section>
+    <!-- END SECTION: COUPLE -->
 
 
-  <!-- ========================================================
+    <!-- ========================================================
        BEGIN SECTION: DATE
        Wedding date, time, and venue summary.
        EDIT all values marked with "EDIT:" below.
        ======================================================== -->
-  <section id="sec-date" aria-label="Wedding date">
-    <div class="section-inner fade-in">
-      <div class="date-card">
-        <!-- EDIT: Month name -->
-        <span class="month">January</span>
+    <section id="sec-date" aria-label="Wedding date">
+      <div class="section-inner fade-in">
+        <div class="date-card">
+          <!-- EDIT: Month name -->
+          <span class="month">January</span>
 
-        <!-- EDIT: Day number -->
-        <span class="day">23</span>
+          <!-- EDIT: Day number -->
+          <span class="day">23</span>
 
-        <!-- EDIT: Year -->
-        <span class="year">2027</span>
+          <!-- EDIT: Year -->
+          <span class="year">2027</span>
 
-        <div class="rule" aria-hidden="true"></div>
+          <div class="rule" aria-hidden="true"></div>
 
-        <div class="time-place">
-          5:30 PM<br />
-          (Cocktails will be served)
+          <div class="time-place">
+            5:30 PM<br />
+            (Cocktails will be served)
+          </div>
         </div>
       </div>
-    </div>
-  </section>
-  <!-- END SECTION: DATE -->
+    </section>
+    <!-- END SECTION: DATE -->
 
 
-  <!-- ========================================================
+    <!-- ========================================================
        BEGIN SECTION: COUNTDOWN
        Live countdown timer to the wedding date.
        EDIT the weddingDate value in js/main.js (CONFIG object).
        ======================================================== -->
-  <section id="sec-countdown" aria-label="Countdown to wedding">
-    <div class="section-inner fade-in">
-      <span class="section-label">Time left until</span>
-      <h2 class="section-title">The Wedding Celebration</h2>
+    <section id="sec-countdown" aria-label="Countdown to wedding">
+      <div class="section-inner fade-in">
+        <span class="section-label">Time left until</span>
+        <h2 class="section-title">The Wedding Celebration</h2>
 
-      <div class="countdown-grid" role="timer" aria-live="polite" aria-label="Countdown">
-        <div class="countdown-unit">
-          <span class="countdown-value" id="cd-days">00</span>
-          <span class="countdown-label">Days</span>
-        </div>
-        <span class="countdown-sep" aria-hidden="true">:</span>
-        <div class="countdown-unit">
-          <span class="countdown-value" id="cd-hours">00</span>
-          <span class="countdown-label">Hours</span>
-        </div>
-        <span class="countdown-sep" aria-hidden="true">:</span>
-        <div class="countdown-unit">
-          <span class="countdown-value" id="cd-minutes">00</span>
-          <span class="countdown-label">Minutes</span>
-        </div>
-        <span class="countdown-sep" aria-hidden="true">:</span>
-        <div class="countdown-unit">
-          <span class="countdown-value" id="cd-seconds">00</span>
-          <span class="countdown-label">Seconds</span>
+        <div class="countdown-grid" role="timer" aria-live="polite" aria-label="Countdown">
+          <div class="countdown-unit">
+            <span class="countdown-value" id="cd-days">00</span>
+            <span class="countdown-label">Days</span>
+          </div>
+          <span class="countdown-sep" aria-hidden="true">:</span>
+          <div class="countdown-unit">
+            <span class="countdown-value" id="cd-hours">00</span>
+            <span class="countdown-label">Hours</span>
+          </div>
+          <span class="countdown-sep" aria-hidden="true">:</span>
+          <div class="countdown-unit">
+            <span class="countdown-value" id="cd-minutes">00</span>
+            <span class="countdown-label">Minutes</span>
+          </div>
+          <span class="countdown-sep" aria-hidden="true">:</span>
+          <div class="countdown-unit">
+            <span class="countdown-value" id="cd-seconds">00</span>
+            <span class="countdown-label">Seconds</span>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
-  <!-- END SECTION: COUNTDOWN -->
+    </section>
+    <!-- END SECTION: COUNTDOWN -->
 
 
-  <!-- ========================================================
+    <!-- ========================================================
        BEGIN SECTION: VENUE
        Venue address + directions button.
        EDIT the map URL and address in js/main.js (CONFIG.mapUrl).
        ======================================================== -->
-  <section id="sec-venue" aria-label="Venue and directions">
-    <div class="section-inner">
+    <section id="sec-venue" aria-label="Venue and directions">
+      <div class="section-inner">
 
-      <div class="venue-content fade-in">
-        <span class="section-label"><strong>LOCATION</strong></span>
+        <div class="venue-content fade-in">
+          <span class="section-label"><strong>LOCATION</strong></span>
 
-        <!-- EDIT: Venue name and address -->
-        <h2 class="venue-name">McKinley Park Pavilion</h2>
+          <!-- EDIT: Venue name and address -->
+          <h2 class="venue-name">McKinley Park Pavilion</h2>
 
-        <address class="venue-address">
-          McKinley Park Pavilion<br />
-          North Greenhills, San Juan City
-        </address>
+          <address class="venue-address">
+            McKinley Park Pavilion<br />
+            North Greenhills, San Juan City
+          </address>
 
-        <!-- Clicking this link opens Google Maps in a new tab -->
-        <!-- EDIT the map URL in js/main.js → CONFIG.mapUrl -->
-        <a id="btn-directions" class="btn-direction" href="https://www.google.com/maps/dir/?api=1&destination=McKinley+Park+Pavilion,+North+Greenhills,+San+Juan+City" target="_blank" rel="noopener noreferrer" aria-label="Get directions to venue">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path
-              d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
-          </svg>
-          Get Directions
-        </a>
+          <!-- Clicking this link opens Google Maps in a new tab -->
+          <!-- EDIT the map URL in js/main.js → CONFIG.mapUrl -->
+          <a id="btn-directions" class="btn-direction"
+            href="https://www.google.com/maps/dir/?api=1&destination=McKinley+Park+Pavilion,+North+Greenhills,+San+Juan+City"
+            target="_blank" rel="noopener noreferrer" aria-label="Get directions to venue">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
+            </svg>
+            Get Directions
+          </a>
+        </div>
+
       </div>
-
-    </div>
-  </section>
-  <!-- END SECTION: VENUE -->
+    </section>
+    <!-- END SECTION: VENUE -->
 
 
-  <!-- ========================================================
+    <!-- ========================================================
        BEGIN SECTION: PROGRAM
        Optional — DELETE this entire block if not needed.
        EDIT the times and events below.
        ======================================================== -->
-  <section id="sec-program" aria-label="Wedding program">
-    <div class="section-inner fade-in">
-      <span class="section-label">Order of Events</span>
-      <h2 class="section-title">Wedding Program</h2>
-      <div class="ornament-divider" aria-hidden="true">✦</div>
+    <section id="sec-program" aria-label="Wedding program">
+      <div class="section-inner fade-in">
+        <span class="section-label">Order of Events</span>
+        <h2 class="section-title">Wedding Program</h2>
+        <div class="ornament-divider" aria-hidden="true">✦</div>
 
-      <div class="program-grid">
-        <!-- Dinner celebration — no ceremony -->
-        <div class="program-item">
-          <p class="program-time">5:30 PM</p>
-          <p class="program-event">Guest Arrival</p>
-        </div>
-        <div class="program-item">
-          <p class="program-time">6:00 PM</p>
-          <p class="program-event">Dinner</p>
-        </div>
-        <div class="program-item">
-          <p class="program-time">7:30 PM</p>
-          <p class="program-event">Toasts &amp; Speeches</p>
-        </div>
-        <div class="program-item">
-          <p class="program-time">8:30 PM</p>
-          <p class="program-event">Celebration &amp; Dancing</p>
-        </div>
-        <div class="program-item">
-          <p class="program-time">10:00 PM</p>
-          <p class="program-event">Farewell</p>
+        <div class="program-grid">
+          <!-- Dinner celebration — no ceremony -->
+          <div class="program-item">
+            <p class="program-time">5:30 PM</p>
+            <p class="program-event">Guest Arrival</p>
+          </div>
+          <div class="program-item">
+            <p class="program-time">6:00 PM</p>
+            <p class="program-event">Dinner</p>
+          </div>
+          <div class="program-item">
+            <p class="program-time">7:30 PM</p>
+            <p class="program-event">Toasts &amp; Speeches</p>
+          </div>
+          <div class="program-item">
+            <p class="program-time">8:30 PM</p>
+            <p class="program-event">Celebration &amp; Dancing</p>
+          </div>
+          <div class="program-item">
+            <p class="program-time">10:00 PM</p>
+            <p class="program-event">Farewell</p>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
-  <!-- END SECTION: PROGRAM -->
+    </section>
+    <!-- END SECTION: PROGRAM -->
 
 
-  <!-- ========================================================
+    <!-- ========================================================
        BEGIN SECTION: DRESS CODE
        Optional — DELETE this entire block if not needed.
        EDIT the colours and note below.
        ======================================================== -->
-  <section id="sec-dress-code" aria-label="Dress code">
-    <div class="section-inner fade-in">
-      <span class="section-label">What to Wear</span>
-      <h2 class="section-title">Dress Code</h2>
-      <div class="ornament-divider" aria-hidden="true">✦</div>
+    <section id="sec-dress-code" aria-label="Dress code">
+      <div class="section-inner fade-in">
+        <span class="section-label">What to Wear</span>
+        <h2 class="section-title">Dress Code</h2>
+        <div class="ornament-divider" aria-hidden="true">✦</div>
 
-      <p
-        style="font-family: var(--font-serif); font-size: 1.05rem; color: var(--clr-purple-main); font-style: italic; margin-bottom: 1rem;">
-        <!-- EDIT: Dress code description -->
-        Smart Casual / Semi-Formal — with hints of Purple or Silver
-      </p>
+        <p
+          style="font-family: var(--font-serif); font-size: 1.05rem; color: var(--clr-purple-main); font-style: italic; margin-bottom: 1rem;">
+          <!-- EDIT: Dress code description -->
+          Smart Casual / Semi-Formal — with hints of Purple or Silver
+        </p>
 
-      <!-- Colour palette swatches — Purple & Silver theme -->
-      <div class="dress-palette" aria-label="Colour palette">
-        <div>
-          <div class="swatch" style="background:#7B5EA7;" aria-label="Purple"></div>
-          <p class="swatch-label">Purple</p>
+        <!-- Colour palette swatches — Purple & Silver theme -->
+        <div class="dress-palette" aria-label="Colour palette">
+          <div>
+            <div class="swatch" style="background:#7B5EA7;" aria-label="Purple"></div>
+            <p class="swatch-label">Purple</p>
+          </div>
+          <div>
+            <div class="swatch" style="background:#A78FC0;" aria-label="Lavender"></div>
+            <p class="swatch-label">Lavender</p>
+          </div>
+          <div>
+            <div class="swatch" style="background:#C0C0C0;" aria-label="Silver"></div>
+            <p class="swatch-label">Silver</p>
+          </div>
         </div>
-        <div>
-          <div class="swatch" style="background:#A78FC0;" aria-label="Lavender"></div>
-          <p class="swatch-label">Lavender</p>
-        </div>
-        <div>
-          <div class="swatch" style="background:#C0C0C0;" aria-label="Silver"></div>
-          <p class="swatch-label">Silver</p>
-        </div>
+
+        <!-- EDIT: Additional dress code note -->
+        <p class="dress-note">A hint of purple or silver in your outfit is warmly appreciated.</p>
       </div>
-
-      <!-- EDIT: Additional dress code note -->
-      <p class="dress-note">A hint of purple or silver in your outfit is warmly appreciated.</p>
-    </div>
-  </section>
-  <!-- END SECTION: DRESS CODE -->
+    </section>
+    <!-- END SECTION: DRESS CODE -->
 
 
-  <!-- ========================================================
+    <!-- ========================================================
        BEGIN SECTION: RSVP
        EDIT the rsvpDeadline in js/main.js (CONFIG object).
        To connect to a real backend, edit handleRSVP() in main.js.
        ======================================================== -->
-  <section id="sec-rsvp" aria-label="RSVP">
-    <div class="section-inner">
+    <section id="sec-rsvp" aria-label="RSVP">
+      <div class="section-inner">
 
-      <div class="rsvp-photo-wrap fade-in">
-        <img src="assets/images/rsvp-photo.jpg" alt="Jerlyn and Dondon holding white roses" loading="lazy" />
-      </div>
-
-      <div class="rsvp-form-side fade-in">
-        <div>
-          <span class="section-label">Will you join us?</span>
-          <h2 class="section-title">RSVP</h2>
+        <div class="rsvp-photo-wrap fade-in">
+          <img src="assets/images/rsvp-photo.jpg" alt="Jerlyn and Dondon holding white roses" loading="lazy" />
         </div>
 
-        <form id="rsvp-form" novalidate>
-
-          <div class="form-group">
-            <label for="rsvp-name">Your Full Name *</label>
-            <input id="rsvp-name" name="name" type="text" required placeholder="Jane & John Smith"
-              autocomplete="name" />
+        <div class="rsvp-form-side fade-in">
+          <div>
+            <span class="section-label">Will you join us?</span>
+            <h2 class="section-title">RSVP</h2>
           </div>
 
-          <div class="form-group">
-            <label for="rsvp-email">Email Address</label>
-            <input id="rsvp-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" />
-          </div>
+          <form id="rsvp-form" novalidate>
 
-          <div class="form-group">
-            <label>Attendance *</label>
-            <div class="rsvp-radio-group">
-              <label class="rsvp-radio-label">
-                <input type="radio" name="status" value="attending" required />
-                Joyfully Accept
-              </label>
-              <label class="rsvp-radio-label">
-                <input type="radio" name="status" value="declining" />
-                Regretfully Decline
-              </label>
+            <div class="form-group">
+              <label for="rsvp-name">Your Full Name *</label>
+              <input id="rsvp-name" name="name" type="text" required placeholder="Jane & John Smith"
+                autocomplete="name" />
             </div>
+
+            <div class="form-group">
+              <label for="rsvp-email">Email Address</label>
+              <input id="rsvp-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" />
+            </div>
+
+            <div class="form-group">
+              <label>Attendance *</label>
+              <div class="rsvp-radio-group">
+                <label class="rsvp-radio-label">
+                  <input type="radio" name="status" value="attending" required />
+                  Joyfully Accept
+                </label>
+                <label class="rsvp-radio-label">
+                  <input type="radio" name="status" value="declining" />
+                  Regretfully Decline
+                </label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="rsvp-contact">Contact Number</label>
+              <input id="rsvp-contact" name="contact" type="tel" placeholder="09XX XXX XXXX" autocomplete="tel" />
+            </div>
+
+            <div class="form-group">
+              <label for="rsvp-dietary">Dietary Restrictions</label>
+              <input id="rsvp-dietary" name="dietary" type="text" placeholder="Vegetarian, allergies, etc." />
+            </div>
+
+            <div class="form-group">
+              <label for="rsvp-message">Message for the Couple</label>
+              <textarea id="rsvp-message" name="message" placeholder="Share a kind word…"></textarea>
+            </div>
+
+            <button class="btn-rsvp" type="submit" id="btn-rsvp-submit">Send RSVP</button>
+          </form>
+
+          <div id="rsvp-success" class="rsvp-success" role="alert" aria-live="polite">
+            Thank you! We have received your RSVP and can't wait to celebrate with you. 🥂
           </div>
-
-          <div class="form-group">
-            <label for="rsvp-contact">Contact Number</label>
-            <input id="rsvp-contact" name="contact" type="tel" placeholder="09XX XXX XXXX" autocomplete="tel" />
-          </div>
-
-          <div class="form-group">
-            <label for="rsvp-dietary">Dietary Restrictions</label>
-            <input id="rsvp-dietary" name="dietary" type="text" placeholder="Vegetarian, allergies, etc." />
-          </div>
-
-          <div class="form-group">
-            <label for="rsvp-message">Message for the Couple</label>
-            <textarea id="rsvp-message" name="message" placeholder="Share a kind word…"></textarea>
-          </div>
-
-          <button class="btn-rsvp" type="submit" id="btn-rsvp-submit">Send RSVP</button>
-        </form>
-
-        <div id="rsvp-success" class="rsvp-success" role="alert" aria-live="polite">
-          Thank you! We have received your RSVP and can't wait to celebrate with you. 🥂
         </div>
+
+        <div class="rsvp-footer fade-in">
+          <p>We kindly request the favor of your reply on or before January 10, 2027.</p>
+          <p class="rsvp-footer-contact">For confirmations and inquiries, please contact:</p>
+          <p class="rsvp-footer-person">KASSANDRA - <a href="tel:09155896226">09155896226</a></p>
+        </div>
+
       </div>
-
-    </div>
-  </section>
-  <!-- END SECTION: RSVP -->
+    </section>
+    <!-- END SECTION: RSVP -->
 
 
-  <!-- ========================================================
+    <!-- ========================================================
        BEGIN SECTION: CALENDAR
        Add to calendar buttons.
        EDIT event details in js/main.js (CONFIG object).
        ======================================================== -->
-  <section id="sec-calendar" aria-label="Add to calendar">
-    <div class="section-inner fade-in">
-      <span class="section-label">Save the date</span>
-      <div class="calendar-buttons">
-        <button id="btn-add-calendar" class="btn-cal" aria-label="Add wedding to your calendar">
-          📅 Add to Calendar
-        </button>
+    <section id="sec-calendar" aria-label="Add to calendar">
+      <div class="section-inner fade-in">
+        <span class="section-label">Save the date</span>
+        <div class="calendar-buttons">
+          <button id="btn-add-calendar" class="btn-cal" aria-label="Add wedding to your calendar">
+            📅 Add to Calendar
+          </button>
+        </div>
       </div>
-    </div>
-  </section>
-  <!-- END SECTION: CALENDAR -->
+    </section>
+    <!-- END SECTION: CALENDAR -->
 
 
-  <!-- ========================================================
+    <!-- ========================================================
        BEGIN SECTION: CLOSING
        Thank-you / closing message.
        ======================================================== -->
-  <section id="sec-closing" aria-label="Closing message">
-    <div class="section-inner fade-in">
+    <section id="sec-closing" aria-label="Closing message">
+      <div class="section-inner fade-in">
 
-      <div class="closing-photo-wrap">
-        <img src="assets/images/closing-photo.jpg" alt="Jerlyn and Dondon smiling together" loading="lazy" />
+        <div class="closing-photo-wrap">
+          <img src="assets/images/closing-photo.jpg" alt="Jerlyn and Dondon smiling together" loading="lazy" />
+        </div>
+
+        <!-- EDIT: Closing message and names -->
+        <p class="closing-message">See you there!</p>
+        <p class="closing-names">Jerlyn &amp; Dondon</p>
       </div>
-
-      <!-- EDIT: Closing message and names -->
-      <p class="closing-message">See you there!</p>
-      <p class="closing-names">Jerlyn &amp; Dondon</p>
-    </div>
-  </section>
-  <!-- END SECTION: CLOSING -->
+    </section>
+    <!-- END SECTION: CLOSING -->
 
   </main>
 
